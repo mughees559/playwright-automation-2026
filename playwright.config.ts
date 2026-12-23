@@ -11,7 +11,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 1 : 1,
   reporter: 'html',
 
   use: {
@@ -30,8 +30,20 @@ export default defineConfig({
   },
 
   projects: [
+    // 1. API tests run first (no browser needed)
+    {
+      name: 'api',
+      testMatch: /api\/.*\.spec\.ts/,
+      use: {
+        baseURL: ENV.APP_URL,
+        ignoreHTTPSErrors: true,
+      },
+    },
+    // 2. UI tests start only after the 'api' project has finished
     {
       name: 'chromium',
+      dependencies: ['api'],
+      testIgnore: /api\/.*\.spec\.ts/,
       use: {
         ...devices['Desktop Chrome'],
         viewport: null,

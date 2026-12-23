@@ -8,6 +8,7 @@
     "test:ui":       "playwright test --ui",
     "test:debug":    "playwright test --debug",
     "test:report":   "playwright show-report",
+    "test:api":      "playwright test --project=api",
     "test:chrome":   "playwright test --headed --project=chromium",
     "test:firefox":  "playwright test --project=firefox",
     "test:webkit":   "playwright test --project=webkit"
