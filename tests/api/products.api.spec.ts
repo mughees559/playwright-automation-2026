@@ -3,9 +3,9 @@ import { test, expect } from '@playwright/test';
 // API tests use the built-in `request` fixture — no browser is launched.
 // The site returns JSON with a text/html content-type, so parse the text manually.
 
-test.describe('Products API', () => {
+test.describe('User should be able to fetch all the product lists by GET request', () => {
 
-    test('GET /api/productsList returns all products', async ({ request }) => {
+    test('GET /api/productsList system should returns all products', async ({ request }) => {
         const response = await request.get('/api/productsList');
         expect(response.status()).toBe(200);
 
@@ -16,7 +16,7 @@ test.describe('Products API', () => {
         console.log(`GET response code = ${response.status()},productsList → ${body.products.length} products`);
     });
 
-    test('POST /api/productsList is not supported', async ({ request }) => {
+    test('POST /api/productsList should return error message', async ({ request }) => {
         const response = await request.post('/api/productsList');
         const body = JSON.parse(await response.text());
         expect(body.responseCode).toBe(405);
