@@ -31,6 +31,14 @@ export default defineConfig({
 
   projects: [
     {
+      name: 'api',
+      testMatch: /api\/.*\.spec\.ts/,
+      use: {
+        baseURL: ENV.APP_URL,
+        ignoreHTTPSErrors: true,
+      },
+    },
+    {
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],

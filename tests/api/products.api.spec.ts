@@ -8,7 +8,6 @@ test.describe('API 1: User should be able to fetch all the product lists by GET 
     test('GET /api/productsList system should returns all products', async ({ request }) => {
         const response = await request.get('/api/productsList');
         expect(response.status()).toBe(200);
-
         const body = JSON.parse(await response.text());
         expect(body.responseCode).toBe(200);
         expect(Array.isArray(body.products)).toBeTruthy();
