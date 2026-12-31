@@ -2,17 +2,21 @@ import { Locator, Page } from '@playwright/test';
 
 export class LoginPage {
   readonly page: Page;
+  readonly loginHeading: Locator;
   readonly emailInput: Locator;
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
+  readonly loginErrorMessage: Locator;
   readonly deleteAccountButton: Locator;
   readonly logoutButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.loginHeading = page.locator('.login-form h2');
     this.emailInput = page.locator('input[data-qa="login-email"]');
     this.passwordInput = page.locator('input[data-qa="login-password"]');
     this.loginButton = page.locator('button[data-qa="login-button"]');
+    this.loginErrorMessage = page.locator('.login-form p');
     this.deleteAccountButton = page.locator('a[href="/delete_account"]'); 
     this.logoutButton = page.locator('a[href="/logout"]');
   }

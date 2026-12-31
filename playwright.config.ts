@@ -37,7 +37,7 @@ export default defineConfig({
         viewport: null,
         deviceScaleFactor: undefined,
         launchOptions: {
-          args: ['--start-maximized'],
+          args: ['--start-maximized','--disable-quic'],
         },
         ignoreHTTPSErrors: true,
       },
