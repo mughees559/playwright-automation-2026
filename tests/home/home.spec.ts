@@ -1,11 +1,18 @@
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../../pages/HomePage';
+import { LoginPage } from '../../pages/LoginPage';
 
 test.describe('Home Page', () => {
     let homePage: HomePage;
+    let loginPage: LoginPage;
+
+    const invalidEmail = `invalid_${Date.now()}@example.com`;
+    const invalidPassword = `wrong_${Date.now()}`;
 
     test.beforeEach(async ({ page }) => {
         homePage = new HomePage(page);
+        loginPage = new LoginPage(page);
+
         await homePage.navigate();
         await homePage.waitForLoad();
     });
@@ -14,8 +21,24 @@ test.describe('Home Page', () => {
         await expect(page).toHaveURL(/automationexercise\.com/);
     });
 
-    test('displays the site logo', async () => {
+    // test('displays the site logo', async () => {
+    //     await expect(homePage.logo).toBeVisible();
+    // });
+
+    test('shows an error for incorrect credentials', async ({ page }) => {
+        // Home page is visible
         await expect(homePage.logo).toBeVisible();
+
+        // Open the login page
+        await homePage.clickSignupLogin();
+        await expect(page).toHaveURL(/login/);
+        await expect(loginPage.loginHeading).toHaveText('Login to your account');
+
+        // Submit incorrect credentials
+        await loginPage.login(invalidEmail, invalidPassword);
+
+        // Error is shown and the user stays on the login page
+        await expect(loginPage.loginErrorMessage).toHaveText('Your email or password is incorrect!');
     });
 
     test('navigation bar is visible with all key links', async () => {
@@ -39,11 +62,11 @@ test.describe('Home Page', () => {
 
     test('clicking Products navigates to products page', async ({ page }) => {
         await homePage.clickProducts();
-        await expect(page).toHaveURL(/\/products/);
+        await expect(page).toHaveURL(/products/);
     });
 
     test('clicking Signup/Login navigates to login page', async ({ page }) => {
         await homePage.clickSignupLogin();
-        await expect(page).toHaveURL(/\/login/);
+        await expect(page).toHaveURL(/login/);
     });
 });

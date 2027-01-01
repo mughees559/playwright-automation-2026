@@ -40,9 +40,9 @@ export class HomePage {
         this.subscriptionHeading = page.getByRole('heading', { name: /Subscription/i });
     }
 
-    async navigate(): Promise<void> {
-        await this.page.goto('/');
-    }
+   async navigate(): Promise<void> {
+    await this.page.goto('/', { waitUntil: 'domcontentloaded' });
+}
 
     async waitForLoad(): Promise<void> {
         await this.navbar.waitFor({ state: 'visible' });
